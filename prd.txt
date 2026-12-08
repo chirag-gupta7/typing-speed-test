@@ -1,0 +1,29 @@
+Objective: Measure typing speed and accuracy.
+Technical Stack: Vanilla JavaScript, HTML, CSS
+Features:
+
+Random text passage display
+Type along with highlighting
+Real-time WPM (words per minute) calculation
+Accuracy percentage
+Error highlighting in red
+Timer (30, 60, 90 seconds options)
+Results screen with WPM, accuracy, errors
+Retry button
+History of past tests (local storage)
+Progress chart over time
+Difficulty levels (easy, medium, hard texts)
+
+UI Requirements:
+
+Large, readable text display
+Input field or type-on-screen
+Timer and stats display
+Results card with statistics
+Minimal, distraction-free design
+
+Calculations:
+
+WPM = (characters typed / 5) / minutes
+Accuracy = (correct characters / total characters) × 100
+Track incorrect keystrokes

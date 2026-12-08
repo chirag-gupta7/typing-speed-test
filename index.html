@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <h1>Typing Speed Lab</h1>
+            <p>Measure your speed, sharpen your accuracy.</p>
+        </div>
+        <div class="control-groups">
+            <div class="control-group" aria-label="Difficulty level">
+                <span class="control-label">Difficulty:</span>
+                <button class="chip chip-active" data-difficulty="easy">Easy</button>
+                <button class="chip" data-difficulty="medium">Medium</button>
+                <button class="chip" data-difficulty="hard">Hard</button>
+            </div>
+            <div class="control-group" aria-label="Timer duration">
+                <span class="control-label">Timer:</span>
+                <button class="chip" data-timer="30">30s</button>
+                <button class="chip chip-active" data-timer="60">60s</button>
+                <button class="chip" data-timer="90">90s</button>
+            </div>
+            <button class="ghost-button" id="newTextButton" type="button">Shuffle Text</button>
+        </div>
+    </header>
+
+    <main class="app-body">
+        <section class="typing-panel" aria-labelledby="textDisplay">
+            <div class="text-display" id="textDisplay" role="presentation"></div>
+            <textarea id="typingInput" rows="4" placeholder="Begin typing here..." aria-label="Typing input"></textarea>
+            <div class="live-stats" role="status">
+                <div class="stat">
+                    <span class="stat-label">Timer</span>
+                    <span class="stat-value" id="timerDisplay">60</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">WPM</span>
+                    <span class="stat-value" id="wpmDisplay">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Accuracy</span>
+                    <span class="stat-value" id="accuracyDisplay">100%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Errors</span>
+                    <span class="stat-value" id="errorsDisplay">0</span>
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="results-card" id="currentResultCard">
+                <h2>Current Session</h2>
+                <dl>
+                    <div>
+                        <dt>Difficulty</dt>
+                        <dd id="resultDifficulty">Easy</dd>
+                    </div>
+                    <div>
+                        <dt>WPM</dt>
+                        <dd id="resultWpm">0</dd>
+                    </div>
+                    <div>
+                        <dt>Accuracy</dt>
+                        <dd id="resultAccuracy">100%</dd>
+                    </div>
+                    <div>
+                        <dt>Errors</dt>
+                        <dd id="resultErrors">0</dd>
+                    </div>
+                    <div>
+                        <dt>Duration</dt>
+                        <dd id="resultDuration">60s</dd>
+                    </div>
+                </dl>
+                <button id="retryButton" type="button">Retry</button>
+            </div>
+
+            <section class="history-section">
+                <h2>History</h2>
+                <ul id="historyList" aria-live="polite"></ul>
+            </section>
+
+            <section class="chart-section">
+                <h2>Progress</h2>
+                <canvas id="progressChart" width="320" height="180" aria-label="Typing progress chart"></canvas>
+            </section>
+        </aside>
+    </main>
+
+    <div class="results-overlay hidden" id="resultsOverlay" role="dialog" aria-modal="true">
+        <div class="results-modal">
+            <h2>Your Results</h2>
+            <p class="result-highlight"><span id="finalWpm">0</span> WPM</p>
+            <p><strong>Accuracy:</strong> <span id="finalAccuracy">100%</span></p>
+            <p><strong>Errors:</strong> <span id="finalErrors">0</span></p>
+            <p><strong>Difficulty:</strong> <span id="finalDifficulty">Easy</span></p>
+            <p><strong>Duration:</strong> <span id="finalDuration">60s</span></p>
+            <div class="modal-actions">
+                <button id="closeResultsButton" type="button">Close</button>
+                <button id="modalRetryButton" type="button">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
